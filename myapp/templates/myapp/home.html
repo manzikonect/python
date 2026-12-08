@@ -1,0 +1,12 @@
+{% extends "myapp/base.html" %}
+{% block title %}Home | Django Relationships{% endblock %}
+{% block content %}
+<h2>Three database relationships</h2>
+<p>This project follows the tutorial sequence using Django's built-in users:</p>
+<ol>
+  <li><strong>One-to-one:</strong> each user can have one profile.</li>
+  <li><strong>One-to-many:</strong> each user can write many posts.</li>
+  <li><strong>Many-to-many:</strong> each post can have many tags, and each tag can label many posts.</li>
+</ol>
+<p class="muted">Start by adding users in the admin, then create profiles and posts from the links above.</p>
+{% endblock %}

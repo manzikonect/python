@@ -1,0 +1,7 @@
+{% extends "myapp/base.html" %}
+{% block title %}{{ action }} post{% endblock %}
+{% block content %}
+<h2>{{ action }} post for {{ author.username }}</h2>
+<form method="post">{% csrf_token %}{{ form.as_p }}<button type="submit">{{ action }} post</button></form>
+<p><a href="{% url 'user_posts' author.id %}">Back to {{ author.username }}'s posts</a></p>
+{% endblock %}

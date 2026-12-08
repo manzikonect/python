@@ -1,0 +1,14 @@
+{% extends "myapp/base.html" %}
+{% block title %}Users{% endblock %}
+{% block content %}
+<h2>Users and profiles</h2>
+<p>Users are managed in the <a href="{% url 'admin:index' %}">admin</a>.</p>
+<table><thead><tr><th>Username</th><th>Email</th><th>Profile</th></tr></thead><tbody>
+{% for u in users %}
+<tr><td>{{ u.username }}</td><td>{{ u.email }}</td><td>
+{% if u.profile %}<a href="{% url 'profile_detail' u.profile.pk %}">View profile</a>
+{% else %}<a href="{% url 'profile_create' u.id %}">Create profile</a>{% endif %}
+</td></tr>
+{% empty %}<tr><td colspan="3">No users yet. Add users in the admin first.</td></tr>{% endfor %}
+</tbody></table>
+{% endblock %}

@@ -1,0 +1,6 @@
+{% extends "myapp/base.html" %}
+{% block title %}Add a tag{% endblock %}
+{% block content %}
+<h2>Add a tag</h2><form method="post">{% csrf_token %}{{ form.as_p }}<button type="submit">Save tag</button></form>
+<p><a href="{% url 'tag_list' %}">Back to tags</a></p>
+{% endblock %}
